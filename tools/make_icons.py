@@ -1,10 +1,10 @@
-"""Draw ReverseKek's icons from Skoll's "Talk" icon on game-icons.net (CC BY 3.0).
+"""Draw Cross-Faction Translator's icons from Skoll's "Talk" icon on game-icons.net (CC BY 3.0).
 
 The source is two speech bubbles. The back one is coloured Horde red and the front one Alliance
 blue, so the icon reads as the two factions talking. Writes:
 
-    ReverseKek/Media/icon.tga     64x64, bubbles on a dark square: the AddOns list (IconTexture)
-    ReverseKek/Media/minimap.tga  64x64, bubbles on transparent: the minimap button
+    CrossFactionTranslator/Media/icon.tga     64x64, bubbles on a dark square: the AddOns list (IconTexture)
+    CrossFactionTranslator/Media/minimap.tga  64x64, bubbles on transparent: the minimap button
     media/icon.png                512x512, the square icon: the CurseForge project avatar
 
 Each SVG is rendered by rsvg-convert (Homebrew librsvg) at 4x, downsampled with Pillow and saved as
@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-MEDIA = ROOT / "ReverseKek" / "Media"
+MEDIA = ROOT / "CrossFactionTranslator" / "Media"
 REPO_MEDIA = ROOT / "media"
 SCALE = 4
 

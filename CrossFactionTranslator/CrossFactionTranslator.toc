@@ -1,10 +1,10 @@
 ## Interface: 16001
-## Title: ReverseKek
+## Title: Cross-Faction Translator
 ## Notes: Guesses what the other faction said in Orcish or Common.
 ## Author: kirbycope
 ## Version: @project-version@
-## SavedVariables: ReverseKekDB
-## IconTexture: Interface\AddOns\ReverseKek\Media\icon
+## SavedVariables: CrossFactionTranslatorDB
+## IconTexture: Interface\AddOns\CrossFactionTranslator\Media\icon
 ## X-License: MIT (code), CC BY 2.0 FR (Words.lua, Pairs.lua), CC BY 3.0 (Media icons)
 
 Languages.lua

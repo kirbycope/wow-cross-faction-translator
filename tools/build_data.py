@@ -1,8 +1,8 @@
-"""Builds ReverseKek's data files from their sources.
+"""Builds Cross-Faction Translator's data files from their sources.
 
     python3 tools/build_data.py [--build 1.60.1.71346]
 
-Writes, into ReverseKek/:
+Writes, into CrossFactionTranslator/:
   Languages.lua  Orcish (1) and Common (7) from the client's LanguageWords table, read from
                  wago.tools for the given build, grouped by word length in record order.
   Words.lua      The 8,000 most frequent English words in Tatoeba's sentences, with counts.
@@ -23,7 +23,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "tools", ".cache")
-ADDON = os.path.join(ROOT, "ReverseKek")
+ADDON = os.path.join(ROOT, "CrossFactionTranslator")
 
 LANGUAGES = {1: "Orcish", 7: "Common"}
 VOCAB = 8000          # words kept
