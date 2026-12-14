@@ -1,0 +1,12 @@
+# The addon lives in Crosstalk/, a folder below the repository root, so the packager is told
+# to package the root as Crosstalk and lift the inner folder's files up into it. The zip then
+# holds a single Crosstalk/ folder with the toc at its top, and README, LICENSE and CREDITS beside it.
+package-as: Crosstalk
+
+move-folders:
+  Crosstalk/Crosstalk: Crosstalk
+
+ignore:
+  - tests
+  - tools
+  - media

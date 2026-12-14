@@ -1,0 +1,6 @@
+/watchdog/
+/measure/
+/.release/
+/tools/.cache/
+.DS_Store
+__pycache__/

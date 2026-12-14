@@ -1,0 +1,52 @@
+# Lines of the kind players /say across factions, written for this addon's tests. They tune and
+# check the decoder on chat rather than on Tatoeba's tidy sentences.
+lol
+gg
+hi
+hello
+ok
+thanks
+sorry
+bye
+no
+yes
+lol noob
+gg ez
+nice try noob
+lol you died
+come at me
+run away
+go away
+i will kill you
+this is my spot
+stop ganking me
+dont kill me please
+i am just questing
+want to duel
+you suck
+good fight
+how did you do that
+where is the boss
+help me kill this
+lets go
+follow me
+what are you doing
+i need that
+who are you
+hello friend
+see you later
+wtf was that
+i dont know
+are you a bot
+im sorry
+thank you so much
+get out of here
+leave me alone
+can you help me
+you are dead
+this is our town
+for the horde
+for the alliance
+i am level ten
+my friend is coming
+you cant win
