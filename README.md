@@ -119,7 +119,7 @@ Restart the client the first time, because it only finds new addon folders when 
 | `ReverseKek/Slang.lua` | Chat words, WoW terms and Classic place names, written by hand |
 | `ReverseKek/Decoder.lua` | Hash, scrambling and decoding. No WoW API, so it runs in plain Lua 5.1 |
 | `ReverseKek/Core.lua` | Chat filter, formula detection, learned names, SavedVariables (`ReverseKekDB`), slash command |
-| `ReverseKek/Minimap.lua` | The minimap button and its checkbox in Options, AddOns (the client's Settings API). Flight Deck and WoDoom carry the same code |
+| `ReverseKek/Minimap.lua` | The minimap button and its checkbox in Options, AddOns (the client's Settings API). Flight Deck, WoDoom and IWIN carry the same code |
 | `ReverseKek/Media/` | `icon.tga` for the AddOns list and `minimap.tga` for the button (generated) |
 | `media/icon.png` | 512x512 CurseForge project avatar (generated, not packaged) |
 | `tools/build_data.py` | Writes the generated files and the held-out test sentences |
