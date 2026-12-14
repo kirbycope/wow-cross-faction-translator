@@ -1,10 +1,10 @@
-# The addon lives in ReverseKek/, a folder below the repository root, so the packager is told
-# to package the root as ReverseKek and lift the inner folder's files up into it. The zip then
-# holds a single ReverseKek/ folder with the toc at its top, and README, LICENSE and CREDITS beside it.
-package-as: ReverseKek
+# The addon lives in CrossFactionTranslator/, a folder below the repository root, so the packager is told
+# to package the root as CrossFactionTranslator and lift the inner folder's files up into it. The zip then
+# holds a single CrossFactionTranslator/ folder with the toc at its top, and README, LICENSE and CREDITS beside it.
+package-as: CrossFactionTranslator
 
 move-folders:
-  ReverseKek/ReverseKek: ReverseKek
+  CrossFactionTranslator/CrossFactionTranslator: CrossFactionTranslator
 
 ignore:
   - tests

@@ -1,20 +1,17 @@
-# ReverseKek
+# Cross-Faction Translator
 
 A World of Warcraft: Forever addon that guesses what the other faction said. When a Horde
-character hears Common, or an Alliance character hears Orcish, ReverseKek adds its best English
+character hears Common, or an Alliance character hears Orcish, Cross-Faction Translator adds its best English
 reading to the end of the line:
 
 ```
 [Orcish] Grunt says: Kek |cffa0a0a0(Lol)|r
 ```
 
-The name is the joke in reverse: when a Horde player types "lol", the Alliance sees "kek".
-ReverseKek takes the "kek" and works back to the "lol".
-
 It is a guess, not a translation. The server never sends the other faction's words, only the
 language words it swapped in, and about a hundred English words land on each language word. On
 the test sentences about half the words come back right, which is usually enough to follow the
-drift of a line. `/reversekek last` lists each word's other likely meanings.
+drift of a line. `/cft last` lists each word's other likely meanings.
 
 ## How the server scrambles chat
 
@@ -31,21 +28,21 @@ So the same word always comes out the same: "lol" is "kek" in Orcish and "bur" i
 
 Step 3 has two versions. TrinityCore used `hash % groupSize` until 2024, and both long-known pairs
 above agree with it. For retail 11.x it changed to `(language * hash) % groupSize`. The two give
-the same result for Orcish (language 1) and different results for Common (language 7). ReverseKek
+the same result for Orcish (language 1) and different results for Common (language 7). Cross-Faction Translator
 starts on the first, called `classic`, in this client and on `retail` in an 11.x client. After
 hearing five Common messages it checks which formula reads as likelier English and switches if
 needed. In the tests the right formula wins by a clear margin after five messages.
 
 ## How it guesses
 
-ReverseKek keeps a list of about 8,200 English words. For each one it works out which language
+Cross-Faction Translator keeps a list of about 8,200 English words. For each one it works out which language
 word the server would turn it into, and so knows every English word that could be behind a
 language word. It then picks the most likely sentence, scoring each choice by how common the word
 is and how often it follows the word before it (a bigram model, decoded with the Viterbi
 algorithm).
 
 The word and pair counts come from Tatoeba's English sentences. Chat words that Tatoeba rarely has
-(lol, gg, wtb, zone and class names) are in `ReverseKek/Slang.lua`. A chat spelling of a normal word
+(lol, gg, wtb, zone and class names) are in `CrossFactionTranslator/Slang.lua`. A chat spelling of a normal word
 (dont, u, pls) borrows the pair counts of the normal spelling, so "i dont know" decodes as well as
 "i don't know" would.
 
@@ -59,25 +56,25 @@ in Orcish is either "it" or "gg". Context settles some of these and not others.
 
 | Command | What it does |
 | --- | --- |
-| `/reversekek on` / `off` | Decode chat, or stop |
-| `/reversekek last [n]` | The last message heard (or the nth from last), with each word's likeliest meanings |
-| `/reversekek decode orcish\|common <words>` | Decode words you type in |
-| `/reversekek preview orcish\|common <text>` | What the other faction sees when you say it |
-| `/reversekek alts 0-3` | Runners-up shown after each word in chat, as `you/lol` |
-| `/reversekek formula auto\|classic\|retail` | Which formula the server uses. `auto` restarts the detection |
-| `/reversekek learn <words>` | Add words or names |
-| `/reversekek status` | Formula and how it was decided, words known, words learned |
+| `/cft on` / `off` | Decode chat, or stop |
+| `/cft last [n]` | The last message heard (or the nth from last), with each word's likeliest meanings |
+| `/cft decode orcish\|common <words>` | Decode words you type in |
+| `/cft preview orcish\|common <text>` | What the other faction sees when you say it |
+| `/cft alts 0-3` | Runners-up shown after each word in chat, as `you/lol` |
+| `/cft formula auto\|classic\|retail` | Which formula the server uses. `auto` restarts the detection |
+| `/cft learn <words>` | Add words or names |
+| `/cft status` | Formula and how it was decided, words known, words learned |
 
-`/kek` works too. Only /say and /yell carry the other faction's speech, so those are the only
-channels ReverseKek reads, and only when your character does not know the language.
+`/kek` works too, after what "lol" turns into in Orcish. Only /say and /yell carry the other faction's speech, so those are the only
+channels Cross-Faction Translator reads, and only when your character does not know the language.
 
 ## Minimap button
 
-The minimap button is off until you turn it on: Options, AddOns, ReverseKek, **Show minimap
+The minimap button is off until you turn it on: Options, AddOns, Cross-Faction Translator, **Show minimap
 button**. Left-click turns decoding on or off (the icon goes grey while it is off), right-click
 opens that options page, and dragging moves it round the edge of the map. Its tooltip says whether
-ReverseKek is decoding and shows the last line it heard. The setting and the button's position are
-saved in `ReverseKekDB`.
+Cross-Faction Translator is decoding and shows the last line it heard. The setting and the button's position are
+saved in `CrossFactionTranslatorDB`.
 
 The icon is two speech bubbles, the front one Alliance blue and the back one Horde red, drawn from
 Skoll's "Talk" icon on game-icons.net. The same picture is the addon's icon in the AddOns list and,
@@ -87,17 +84,17 @@ as `media/icon.png`, the CurseForge project avatar.
 
 Two characters on one realm, one Horde and one Alliance, settle whether the server matches:
 
-1. The Alliance character types `/reversekek preview common lol`. It should print `bur`.
+1. The Alliance character types `/cft preview common lol`. It should print `bur`.
 2. The Alliance character says `lol` in /say. The Horde character should see `Bur`.
 3. The Horde character says a few sentences in /say, and the Alliance character's chat shows the
-   guesses. `/reversekek status` on the Alliance side shows the formula.
+   guesses. `/cft status` on the Alliance side shows the formula.
 
 If step 2 shows something other than what step 1 printed, the server picks words differently from
 what this addon knows. Please open an issue with both lines.
 
 ## Install
 
-From a clone, link or copy the `ReverseKek` folder into
+From a clone, link or copy the `Cross-Faction Translator` folder into
 `/Applications/World of Warcraft/_forever_/Interface/AddOns/` (on Windows,
 `World of Warcraft\_forever_\Interface\AddOns\`):
 
@@ -113,14 +110,14 @@ Restart the client the first time, because it only finds new addon folders when 
 
 | Path | What |
 | --- | --- |
-| `ReverseKek/Languages.lua` | Orcish and Common words by length, from the client's `LanguageWords` table (generated) |
-| `ReverseKek/Words.lua` | The 8,000 most frequent words in Tatoeba's English sentences, with counts (generated) |
-| `ReverseKek/Pairs.lua` | How often each word follows another, pairs seen at least 40 times (generated) |
-| `ReverseKek/Slang.lua` | Chat words, WoW terms and Classic place names, written by hand |
-| `ReverseKek/Decoder.lua` | Hash, scrambling and decoding. No WoW API, so it runs in plain Lua 5.1 |
-| `ReverseKek/Core.lua` | Chat filter, formula detection, learned names, SavedVariables (`ReverseKekDB`), slash command |
-| `ReverseKek/Minimap.lua` | The minimap button and its checkbox in Options, AddOns (the client's Settings API). Flight Deck, WoDoom and IWIN carry the same code |
-| `ReverseKek/Media/` | `icon.tga` for the AddOns list and `minimap.tga` for the button (generated) |
+| `CrossFactionTranslator/Languages.lua` | Orcish and Common words by length, from the client's `LanguageWords` table (generated) |
+| `CrossFactionTranslator/Words.lua` | The 8,000 most frequent words in Tatoeba's English sentences, with counts (generated) |
+| `CrossFactionTranslator/Pairs.lua` | How often each word follows another, pairs seen at least 40 times (generated) |
+| `CrossFactionTranslator/Slang.lua` | Chat words, WoW terms and Classic place names, written by hand |
+| `CrossFactionTranslator/Decoder.lua` | Hash, scrambling and decoding. No WoW API, so it runs in plain Lua 5.1 |
+| `CrossFactionTranslator/Core.lua` | Chat filter, formula detection, learned names, SavedVariables (`CrossFactionTranslatorDB`), slash command |
+| `CrossFactionTranslator/Minimap.lua` | The minimap button and its checkbox in Options, AddOns (the client's Settings API). Flight Deck, WoDoom and IWIN carry the same code |
+| `CrossFactionTranslator/Media/` | `icon.tga` for the AddOns list and `minimap.tga` for the button (generated) |
 | `media/icon.png` | 512x512 CurseForge project avatar (generated, not packaged) |
 | `tools/build_data.py` | Writes the generated files and the held-out test sentences |
 | `tools/make_icons.py` | Draws the icons |
