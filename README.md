@@ -165,4 +165,15 @@ name filter.
 The stub checks the addon's own logic and wiring, not Blizzard's chat frames, so a change to what
 appears in chat still needs a look in game.
 
+## Releasing
+
+`.github/workflows/release.yml` cuts a release whenever a pull request is merged into `main`, or by
+hand from the Actions tab (Release, Run workflow, with a patch, minor or major bump). It tags the
+next version and runs [BigWigs' packager](https://github.com/BigWigsMods/packager), which writes the
+version into the toc, zips the addon without `tests/`, `tools/` and `media/` (see `.pkgmeta`),
+publishes a GitHub release and uploads the same zip to
+[CurseForge](https://www.curseforge.com/projects/1873803) as project 1873803, the
+`## X-Curse-Project-ID` line in the toc. The upload needs a CurseForge API token in the repository
+secret `CF_API_KEY`; without it the release still goes to GitHub and the CurseForge step is skipped.
+
 Credits for the data are in [CREDITS.md](CREDITS.md).

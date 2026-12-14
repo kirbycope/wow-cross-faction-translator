@@ -6,6 +6,7 @@
 ## SavedVariables: CrossFactionTranslatorDB
 ## IconTexture: Interface\AddOns\CrossFactionTranslator\Media\icon
 ## X-License: MIT (code), CC BY 2.0 FR (Words.lua, Pairs.lua), CC BY 3.0 (Media icons)
+## X-Curse-Project-ID: 1873803
 
 Languages.lua
 Words.lua
