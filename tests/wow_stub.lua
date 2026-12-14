@@ -1,4 +1,4 @@
--- Just enough of the WoW client API for Crosstalk to load, hear chat and answer slash commands
+-- Just enough of the WoW client API for ReverseKek to load, hear chat and answer slash commands
 -- outside the game. It checks the addon's own logic and wiring, not Blizzard's chat frames.
 
 local M = {}
@@ -119,8 +119,8 @@ function M.install(opts)
 	function Ambiguate(name) return (name:gsub("%-.*$", "")) end
 
 	SlashCmdList = {}
-	CrosstalkMinimapButton = nil
-	CrosstalkDB = opts.saved
+	ReverseKekMinimapButton = nil
+	ReverseKekDB = opts.saved
 
 	-- Fires an event at every frame registered for it.
 	function state.fire(event, ...)

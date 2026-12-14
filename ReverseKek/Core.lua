@@ -30,7 +30,7 @@ local byLine = {}    -- lineID -> rewritten message, so several chat frames shar
 local byLineCount = 0
 
 local function print(msg)
-	DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99Crosstalk|r: " .. msg)
+	DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99ReverseKek|r: " .. msg)
 end
 Core.print = print
 
@@ -119,7 +119,7 @@ local function render(result)
 	return table.concat(parts, " ")
 end
 
--- Decodes a message heard in lang, records it for /crosstalk last and, for Common, scores both
+-- Decodes a message heard in lang, records it for /reversekek last and, for Common, scores both
 -- formulas for the detection. Returns the decode.
 function Core.Hear(msg, lang, author)
 	local formula = Core.Formula()
@@ -180,14 +180,14 @@ local function describe(result, header)
 end
 
 local HELP = {
-	"/crosstalk on | off - decode Orcish and Common in chat",
-	"/crosstalk last [n] - the last message heard (or the nth from last), with each word's likeliest meanings",
-	"/crosstalk decode orcish|common <words> - decode words you type in",
-	"/crosstalk preview orcish|common <text> - what the other faction sees when you say it",
-	"/crosstalk alts 0-3 - runners-up shown after each word in chat",
-	"/crosstalk formula auto|classic|retail - how the server picks words",
-	"/crosstalk learn <word> - add a word or name",
-	"/crosstalk status",
+	"/reversekek on | off - decode Orcish and Common in chat",
+	"/reversekek last [n] - the last message heard (or the nth from last), with each word's likeliest meanings",
+	"/reversekek decode orcish|common <words> - decode words you type in",
+	"/reversekek preview orcish|common <text> - what the other faction sees when you say it",
+	"/reversekek alts 0-3 - runners-up shown after each word in chat",
+	"/reversekek formula auto|classic|retail - how the server picks words",
+	"/reversekek learn <word> - add a word or name",
+	"/reversekek status",
 }
 
 function Core.Slash(input)
@@ -208,27 +208,27 @@ function Core.Slash(input)
 	elseif cmd == "decode" then
 		local langWord, text = rest:match("^(%S+)%s+(.+)$")
 		local lang = parseLanguage(langWord)
-		if not lang then return print("usage: /crosstalk decode orcish|common <words>") end
+		if not lang then return print("usage: /reversekek decode orcish|common <words>") end
 		local result = Decoder.Decode(text, lang, Core.Formula())
 		describe(result, result.text)
 	elseif cmd == "preview" then
 		local langWord, text = rest:match("^(%S+)%s+(.+)$")
 		local lang = parseLanguage(langWord)
-		if not lang then return print("usage: /crosstalk preview orcish|common <text>") end
+		if not lang then return print("usage: /reversekek preview orcish|common <text>") end
 		print("in " .. Decoder.LANGUAGE_NAMES[lang] .. " they see: " .. Decoder.Garble(text, lang, Core.Formula()))
 	elseif cmd == "alts" then
 		local n = tonumber(rest)
-		if not n or n < 0 or n > 3 then return print("usage: /crosstalk alts 0-3") end
+		if not n or n < 0 or n > 3 then return print("usage: /reversekek alts 0-3") end
 		db.alternatives = math.floor(n)
 		print(n == 0 and "showing the best guess only." or ("showing " .. db.alternatives .. " runner-up(s) after each word."))
 	elseif cmd == "formula" then
 		local f = rest:lower()
-		if f ~= "auto" and not Decoder.FORMULAS[f] then return print("usage: /crosstalk formula auto|classic|retail") end
+		if f ~= "auto" and not Decoder.FORMULAS[f] then return print("usage: /reversekek formula auto|classic|retail") end
 		db.formula = f
 		if f == "auto" then db.detect = { classic = 0, retail = 0, messages = 0 } end
 		print("formula: " .. f .. (f == "auto" and " (detection restarted, using " .. Core.Formula() .. " until it settles)" or ""))
 	elseif cmd == "learn" then
-		if rest == "" then return print("usage: /crosstalk learn <word>") end
+		if rest == "" then return print("usage: /reversekek learn <word>") end
 		local added = 0
 		for word in rest:gmatch("[%a']+") do
 			if Core.Learn(word) then added = added + 1 end
@@ -264,8 +264,8 @@ Core.frame = frame
 frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(_, event, arg1)
 	if event == "ADDON_LOADED" and arg1 == ADDON then
-		CrosstalkDB = CrosstalkDB or {}
-		db = CrosstalkDB
+		ReverseKekDB = ReverseKekDB or {}
+		db = ReverseKekDB
 		copyDefaults(db, DEFAULTS)
 		Core.db = db
 		for word in pairs(db.learned) do Decoder.AddWord(word, Decoder.TierCount(3)) end
@@ -279,9 +279,9 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 		frame:RegisterEvent("GROUP_ROSTER_UPDATE")
 		frame:RegisterEvent("PLAYER_TARGET_CHANGED")
 		ns.MinimapButton.Setup({
-			title = "Crosstalk",
-			variable = "CROSSTALK_MINIMAP_BUTTON",
-			frame = "CrosstalkMinimapButton",
+			title = "ReverseKek",
+			variable = "REVERSEKEK_MINIMAP_BUTTON",
+			frame = "ReverseKekMinimapButton",
 			icon = "Interface\\AddOns\\" .. ADDON .. "\\Media\\minimap",
 			saved = function() return db.minimap end,
 			onClick = function() Core.Slash(db.enabled and "off" or "on") end,
@@ -298,6 +298,6 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 	end
 end)
 
-SLASH_CROSSTALK1 = "/crosstalk"
-SLASH_CROSSTALK2 = "/xtalk"
-SlashCmdList.CROSSTALK = Core.Slash
+SLASH_REVERSEKEK1 = "/reversekek"
+SLASH_REVERSEKEK2 = "/kek"
+SlashCmdList.REVERSEKEK = Core.Slash

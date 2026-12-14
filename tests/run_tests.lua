@@ -1,4 +1,4 @@
--- Crosstalk tests. Run from the repository root with LuaJIT (Lua 5.1, the same dialect as WoW):
+-- ReverseKek tests. Run from the repository root with LuaJIT (Lua 5.1, the same dialect as WoW):
 --     luajit tests/run_tests.lua
 -- The decoder tests load the data files and Decoder.lua bare. The client tests load every file
 -- the TOC lists into a stub of the WoW API (tests/wow_stub.lua) and drive chat through it.
@@ -29,7 +29,7 @@ end
 
 local function tocFiles()
 	local files = {}
-	for line in io.lines("Crosstalk/Crosstalk.toc") do
+	for line in io.lines("ReverseKek/ReverseKek.toc") do
 		if line:match("%.lua$") then files[#files + 1] = line end
 	end
 	return files
@@ -38,7 +38,7 @@ end
 local function loadDecoder()
 	local ns = {}
 	for _, f in ipairs(tocFiles()) do
-		if f ~= "Core.lua" then assert(loadfile("Crosstalk/" .. f))("Crosstalk", ns) end
+		if f ~= "Core.lua" then assert(loadfile("ReverseKek/" .. f))("ReverseKek", ns) end
 	end
 	return ns.Decoder, ns
 end
@@ -263,8 +263,8 @@ local Stub = require("wow_stub")
 local function client(opts)
 	local env = Stub.install(opts)
 	local ns = {}
-	for _, f in ipairs(tocFiles()) do assert(loadfile("Crosstalk/" .. f))("Crosstalk", ns) end
-	env.fire("ADDON_LOADED", "Crosstalk")
+	for _, f in ipairs(tocFiles()) do assert(loadfile("ReverseKek/" .. f))("ReverseKek", ns) end
+	env.fire("ADDON_LOADED", "ReverseKek")
 	return env, ns
 end
 
@@ -272,9 +272,9 @@ test("loading registers the chat filters and the slash command", function()
 	local env = client()
 	eq(#env.filters.CHAT_MSG_SAY, 1)
 	eq(#env.filters.CHAT_MSG_YELL, 1)
-	truthy(SlashCmdList.CROSSTALK)
-	eq(SLASH_CROSSTALK1, "/crosstalk")
-	truthy(CrosstalkDB.enabled)
+	truthy(SlashCmdList.REVERSEKEK)
+	eq(SLASH_REVERSEKEK1, "/reversekek")
+	truthy(ReverseKekDB.enabled)
 end)
 
 test("a Horde character sees Common decoded after the words", function()
@@ -316,27 +316,27 @@ end)
 
 test("off stops decoding, on starts it again", function()
 	local env = client()
-	SlashCmdList.CROSSTALK("off")
+	SlashCmdList.REVERSEKEK("off")
 	eq(env.say("Bur", "Someone", "Common", 7), "Bur")
-	SlashCmdList.CROSSTALK("on")
+	SlashCmdList.REVERSEKEK("on")
 	truthy(env.say("Bur", "Someone", "Common", 7):find("(You)", 1, true))
 end)
 
 test("alts shows runners-up after each word", function()
 	local env = client()
-	SlashCmdList.CROSSTALK("alts 2")
+	SlashCmdList.REVERSEKEK("alts 2")
 	local shown = env.say("Bur", "Someone", "Common", 7)
 	truthy(shown:find("You/"), shown)
-	SlashCmdList.CROSSTALK("alts 9")
+	SlashCmdList.REVERSEKEK("alts 9")
 	truthy(env.lastPrinted():find("usage"))
 end)
 
 test("last lists each word's likeliest meanings", function()
 	local env = client()
-	SlashCmdList.CROSSTALK("last")
+	SlashCmdList.REVERSEKEK("last")
 	truthy(env.lastPrinted():find("nothing heard"))
 	env.say("Bur ras", "Someone", "Common", 7)
-	SlashCmdList.CROSSTALK("last")
+	SlashCmdList.REVERSEKEK("last")
 	local text = table.concat(env.printed, "\n")
 	truthy(text:find("Someone in Common"), text)
 	local line = text:match("\n  Bur: ([^\n]+)")
@@ -345,14 +345,14 @@ end)
 
 test("decode and preview work from the command line", function()
 	local env = client()
-	SlashCmdList.CROSSTALK("preview common lol")
+	SlashCmdList.REVERSEKEK("preview common lol")
 	truthy(env.lastPrinted():find("they see: bur", 1, true), env.lastPrinted())
-	SlashCmdList.CROSSTALK("preview orcish lol")
+	SlashCmdList.REVERSEKEK("preview orcish lol")
 	truthy(env.lastPrinted():find("they see: kek", 1, true))
-	SlashCmdList.CROSSTALK("decode orcish kek")
+	SlashCmdList.REVERSEKEK("decode orcish kek")
 	local text = table.concat(env.printed, "\n")
 	truthy(text:find("kek: lol", 1, true), text)
-	SlashCmdList.CROSSTALK("decode klingon kek")
+	SlashCmdList.REVERSEKEK("decode klingon kek")
 	truthy(env.lastPrinted():find("usage"))
 end)
 
@@ -391,13 +391,13 @@ end)
 
 test("formula by hand overrides the detection, auto restarts it", function()
 	local env, ns = client()
-	SlashCmdList.CROSSTALK("formula retail")
+	SlashCmdList.REVERSEKEK("formula retail")
 	eq(ns.Core.Formula(), "retail")
 	hearCommon(env, "classic", 5)
 	eq(ns.Core.db.detect.messages, 0, "no detection while set by hand")
-	SlashCmdList.CROSSTALK("formula auto")
+	SlashCmdList.REVERSEKEK("formula auto")
 	eq(ns.Core.Formula(), "classic")
-	SlashCmdList.CROSSTALK("formula sideways")
+	SlashCmdList.REVERSEKEK("formula sideways")
 	truthy(env.lastPrinted():find("usage"))
 end)
 
@@ -407,8 +407,8 @@ test("names and places around you are learned and saved", function()
 	env.fire("PLAYER_ENTERING_WORLD")
 	truthy(ns.Decoder.Knows("kirbycope"))
 	truthy(ns.Decoder.Knows("crossroads"), "slang already had it")
-	truthy(CrosstalkDB.learned.kirbycope)
-	truthy(not CrosstalkDB.learned.crossroads, "only new words are saved")
+	truthy(ReverseKekDB.learned.kirbycope)
+	truthy(not ReverseKekDB.learned.crossroads, "only new words are saved")
 end)
 
 test("learned words come back on the next login", function()
@@ -418,14 +418,14 @@ end)
 
 test("learn and status answer", function()
 	local env = client()
-	SlashCmdList.CROSSTALK("learn Zorgath Bloodfang")
+	SlashCmdList.REVERSEKEK("learn Zorgath Bloodfang")
 	truthy(env.lastPrinted():find("learned 2"), env.lastPrinted())
-	SlashCmdList.CROSSTALK("learn Zorgath")
+	SlashCmdList.REVERSEKEK("learn Zorgath")
 	truthy(env.lastPrinted():find("already known"))
-	SlashCmdList.CROSSTALK("status")
+	SlashCmdList.REVERSEKEK("status")
 	truthy(env.lastPrinted():find("Formula classic"), env.lastPrinted())
-	SlashCmdList.CROSSTALK("")
-	truthy(env.lastPrinted():find("/crosstalk status"))
+	SlashCmdList.REVERSEKEK("")
+	truthy(env.lastPrinted():find("/reversekek status"))
 end)
 
 ------------------------------------------------------------------------------------------------
@@ -444,7 +444,7 @@ local function near(a, b, msg)
 end
 
 local function buttonOffset()
-	local p = CrosstalkMinimapButton.points[#CrosstalkMinimapButton.points]
+	local p = ReverseKekMinimapButton.points[#ReverseKekMinimapButton.points]
 	return p[4], p[5]
 end
 
@@ -454,12 +454,12 @@ end
 
 test("the toc icon and the minimap icon are 64x64 32-bit TGAs in Media", function()
 	local icon
-	for line in io.lines("Crosstalk/Crosstalk.toc") do
+	for line in io.lines("ReverseKek/ReverseKek.toc") do
 		icon = icon or line:match("^## IconTexture: (.+)$")
 	end
-	eq(icon, "Interface\\AddOns\\Crosstalk\\Media\\icon")
+	eq(icon, "Interface\\AddOns\\ReverseKek\\Media\\icon")
 	for _, name in ipairs({ "icon", "minimap" }) do
-		local w, h, bpp = tgaSize("Crosstalk/Media/" .. name .. ".tga")
+		local w, h, bpp = tgaSize("ReverseKek/Media/" .. name .. ".tga")
 		eq(w, 64, name .. " width")
 		eq(h, 64, name .. " height")
 		eq(bpp, 32, name .. " bits per pixel")
@@ -469,34 +469,34 @@ end)
 test("the options page has a minimap checkbox that starts off, and no button is made", function()
 	local env = client()
 	eq(#env.settings.categories, 1)
-	eq(env.settings.categories[1].name, "Crosstalk")
+	eq(env.settings.categories[1].name, "ReverseKek")
 	local setting = minimapSetting(env)
 	eq(setting.name, "Show minimap button")
 	eq(setting.varType, "boolean")
 	eq(setting.default, false)
 	eq(setting:GetValue(), false)
-	eq(CrosstalkMinimapButton, nil)
+	eq(ReverseKekMinimapButton, nil)
 end)
 
 test("ticking the box shows the button on the map's edge and saves it", function()
 	local env = client()
 	minimapSetting(env):SetValue(true)
-	truthy(CrosstalkMinimapButton:IsShown())
-	truthy(CrosstalkDB.minimap.show)
-	eq(CrosstalkMinimapButton.parent, Minimap)
+	truthy(ReverseKekMinimapButton:IsShown())
+	truthy(ReverseKekDB.minimap.show)
+	eq(ReverseKekMinimapButton.parent, Minimap)
 	local x, y = buttonOffset()
 	near(x, math.cos(math.rad(200)) * 75, "x at 200 degrees")
 	near(y, math.sin(math.rad(200)) * 75, "y at 200 degrees")
-	local icon = CrosstalkMinimapButton.icon
-	eq(icon.texture, "Interface\\AddOns\\Crosstalk\\Media\\minimap")
+	local icon = ReverseKekMinimapButton.icon
+	eq(icon.texture, "Interface\\AddOns\\ReverseKek\\Media\\minimap")
 	minimapSetting(env):SetValue(false)
-	truthy(not CrosstalkMinimapButton:IsShown())
-	eq(CrosstalkDB.minimap.show, false)
+	truthy(not ReverseKekMinimapButton:IsShown())
+	eq(ReverseKekDB.minimap.show, false)
 end)
 
 test("a saved button comes back on the next login", function()
 	client({ saved = { minimap = { show = true, angle = 90 } } })
-	truthy(CrosstalkMinimapButton:IsShown())
+	truthy(ReverseKekMinimapButton:IsShown())
 	local x, y = buttonOffset()
 	near(x, 0)
 	near(y, 75)
@@ -504,31 +504,31 @@ end)
 
 test("left-click turns decoding off and greys the icon, right-click opens the options", function()
 	local env = client({ saved = { minimap = { show = true } } })
-	local click = CrosstalkMinimapButton.scripts.OnClick
-	click(CrosstalkMinimapButton, "LeftButton")
-	eq(CrosstalkDB.enabled, false)
-	truthy(CrosstalkMinimapButton.icon.desaturated)
+	local click = ReverseKekMinimapButton.scripts.OnClick
+	click(ReverseKekMinimapButton, "LeftButton")
+	eq(ReverseKekDB.enabled, false)
+	truthy(ReverseKekMinimapButton.icon.desaturated)
 	eq(env.say("Bur", "Someone", "Common", 7), "Bur")
-	SlashCmdList.CROSSTALK("on")
-	truthy(not CrosstalkMinimapButton.icon.desaturated, "the slash command updates the button too")
-	click(CrosstalkMinimapButton, "RightButton")
+	SlashCmdList.REVERSEKEK("on")
+	truthy(not ReverseKekMinimapButton.icon.desaturated, "the slash command updates the button too")
+	click(ReverseKekMinimapButton, "RightButton")
 	eq(env.settings.opened, env.settings.categories[1]:GetID())
-	truthy(CrosstalkDB.enabled, "right-click does not toggle")
+	truthy(ReverseKekDB.enabled, "right-click does not toggle")
 end)
 
 test("dragging moves the button round the map and saves the angle", function()
 	local env = client({ saved = { minimap = { show = true } } })
-	local b = CrosstalkMinimapButton
+	local b = ReverseKekMinimapButton
 	b.scripts.OnDragStart(b)
 	env.cursor = { 1000, 900 } -- straight above the map's centre
 	b.scripts.OnUpdate(b)
-	near(CrosstalkDB.minimap.angle, 90)
+	near(ReverseKekDB.minimap.angle, 90)
 	local x, y = buttonOffset()
 	near(x, 0)
 	near(y, 75)
 	env.cursor = { 900, 700 } -- left of it
 	b.scripts.OnUpdate(b)
-	near(CrosstalkDB.minimap.angle, 180)
+	near(ReverseKekDB.minimap.angle, 180)
 	b.scripts.OnDragStop(b)
 	eq(b.scripts.OnUpdate, nil)
 end)
@@ -545,7 +545,7 @@ end)
 test("the tooltip says whether it is decoding and what was last heard", function()
 	local env = client({ saved = { minimap = { show = true } } })
 	env.say("Garde bur me thor", "Someone", "Common", 7)
-	CrosstalkMinimapButton.scripts.OnEnter(CrosstalkMinimapButton)
+	ReverseKekMinimapButton.scripts.OnEnter(ReverseKekMinimapButton)
 	local text = table.concat(GameTooltip.lines, "\n")
 	truthy(text:find("Decoding Orcish and Common"), text)
 	truthy(text:find("Last heard: Thank you so much"), text)

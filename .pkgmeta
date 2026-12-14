@@ -1,10 +1,10 @@
-# The addon lives in Crosstalk/, a folder below the repository root, so the packager is told
-# to package the root as Crosstalk and lift the inner folder's files up into it. The zip then
-# holds a single Crosstalk/ folder with the toc at its top, and README, LICENSE and CREDITS beside it.
-package-as: Crosstalk
+# The addon lives in ReverseKek/, a folder below the repository root, so the packager is told
+# to package the root as ReverseKek and lift the inner folder's files up into it. The zip then
+# holds a single ReverseKek/ folder with the toc at its top, and README, LICENSE and CREDITS beside it.
+package-as: ReverseKek
 
 move-folders:
-  Crosstalk/Crosstalk: Crosstalk
+  ReverseKek/ReverseKek: ReverseKek
 
 ignore:
   - tests
