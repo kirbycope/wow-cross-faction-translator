@@ -58,10 +58,10 @@ in Orcish is either "it" or "gg". Context settles some of these and not others.
 | --- | --- |
 | `/cft on` / `off` | Decode chat, or stop |
 | `/cft last [n]` | The last message heard (or the nth from last), with each word's likeliest meanings |
-| `/cft decode orcish\|common <words>` | Decode words you type in |
-| `/cft preview orcish\|common <text>` | What the other faction sees when you say it |
+| `/cft decode <language> <words>` | Decode words you type in. `<language>` is `orcish` or `common` |
+| `/cft preview <language> <text>` | What the other faction sees when you say it in `orcish` or `common` |
 | `/cft alts 0-3` | Runners-up shown after each word in chat, as `you/lol` |
-| `/cft formula auto\|classic\|retail` | Which formula the server uses. `auto` restarts the detection |
+| `/cft formula <name>` | Which formula the server uses: `auto`, `classic` or `retail`. `auto` restarts the detection |
 | `/cft learn <words>` | Add words or names |
 | `/cft status` | Formula and how it was decided, words known, words learned |
 
