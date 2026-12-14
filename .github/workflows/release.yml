@@ -1,5 +1,5 @@
 # Cuts a release when a pull request is merged into main (or by hand from the Actions tab):
-# tags the next version, then BigWigs' packager builds Crosstalk.zip, publishes the GitHub release and,
+# tags the next version, then BigWigs' packager builds ReverseKek.zip, publishes the GitHub release and,
 # once the CF_API_KEY secret and the toc's X-Curse-Project-ID are set, uploads it to CurseForge.
 name: Release
 
@@ -60,7 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Annotated: the packager reads the tag for the version and the changelog.
-          git tag -a "$next" -m "Crosstalk $next"
+          git tag -a "$next" -m "ReverseKek $next"
           git push origin "$next"
 
       - name: Package and publish
