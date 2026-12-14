@@ -466,6 +466,14 @@ test("the toc icon and the minimap icon are 64x64 32-bit TGAs in Media", functio
 	end
 end)
 
+test("the toc carries the CurseForge project ID the packager uploads to", function()
+	local id
+	for line in io.lines("CrossFactionTranslator/CrossFactionTranslator.toc") do
+		id = id or line:match("^## X%-Curse%-Project%-ID: (%d+)$")
+	end
+	eq(id, "1873803")
+end)
+
 test("the options page has a minimap checkbox that starts off, and no button is made", function()
 	local env = client()
 	eq(#env.settings.categories, 1)
